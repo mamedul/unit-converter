@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<title>Documentations || iSpeedTest - Internet Speed Test</title>		
+	<meta name="description" content="Explore iSpeedTest PWA's docs to see how we measure speed with vanilla JS & Service Workers. A guide for developers and curious users.">
+	<meta name="keywords" content="iSpeedTest documentation, how internet speed is measured, PWA speed test, speed test logic, PWA architecture, vanilla javascript speed test, Service Worker, Cache API, web performance, open source project, Mamedul Islam">
+	<link rel="canonical" href="https://mamedul.ddns.net/ispeedtest/docs" />
+
+	<meta property="og:type" content="article">
+	<meta property="article:author" content="Mamedul Islam">
+	<meta property="article:published_time" content="2025-08-18T01:50:56+00:00">
+	<meta property="og:url" content="https://mamedul.github.io/ispeedtest/docs">
+	<meta property="og:title" content="Inside iSpeedTest: A Technical Deep Dive">
+	<meta property="og:description" content="A deep dive into the technology behind iSpeedTest. See how our PWA accurately measures internet speed using modern web APIs. Open source and built with Vanilla JS.">
+	<meta property="og:image" content="https://mamedul.github.io/ispeedtest/wide-screenshot.png">
+
+	<meta property="twitter:card" content="summary_large_image">
+	<meta property="twitter:url" content="https://mamedul.github.io/ispeedtext/docs">
+	<meta property="twitter:title" content="Inside iSpeedTest: A Technical Deep Dive">
+	<meta property="twitter:description" content="A deep dive into the technology behind iSpeedTest. See how our PWA accurately measures internet speed using modern web APIs. Open source and built with Vanilla JS.">
+	<meta property="twitter:image" content="https://mamedul.github.io/ispeedtest/wide-screenshot.png">
+
+    <meta name="theme-color" content="#6366f1">
+	<!-- Icons -->
+    <link rel="shortcut" type="image/x-icon" href="../favicon.ico">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="16x16" href="../icon_16x16.png">
+
+	<!--<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">-->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css/github-markdown.min.css">
+	<link rel="stylesheet" href="./github-markdown.css">
+	<link rel="stylesheet" href="./styles.css">
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-92XK2C4QE4"></script>
+	<script>
+		window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-92XK2C4QE4');
+	</script>
+</head>
+
+<body class="markdown-body">
+	<!--[if lt IE 7]>
+        <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="https://www.google.com/chrome/">upgrade your browser</a> to improve your experience.</p>
+    <![endif]-->
+
+	<!-- Google analytics -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=UA-52459272-3" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe>
+    </noscript>
+
+	<main id="main" class="main menu-show">
+		<header id="header" class="header">
+			<div id="sidebar-toggle" class="sidebar-toggle-button" aria-label="Menu"><span></span><span></span><span></span></div>
+			<div id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+				<span class="icon sun">☀️</span>
+				<span class="icon moon">🌙</span>
+			</div>
+			<div id="title">Unit Converter</div>
+		</header>
+		<aside id="sidebar" class="sidebar">
+			<div class="sidebar-nav">
+				<ul>
+					<li>
+						<a class="section-link"
+							href="#%F0%9F%9A%80-instant-unit-converter-pwa"
+							title="Unit Converter - Instant Unit Converter PWA">Unit Converter - Instant Unit Converter PWA</a>
+					</li>
+					<ul>
+						<li><a class="section-link" href="#%F0%9F%9A%80-instant-unit-converter-pwa" title="🚀 Instant Unit Converter PWA">🚀
+								Instant Unit Converter PWA</a></li>
+						<li><a class="section-link" href="#%E2%9C%A8-core-features" title="✨ Core Features">✨ Core Features</a></li>
+						<li><a class="section-link" href="#%F0%9F%9B%A0%EF%B8%8F-tech-stack" title="🛠️ Tech Stack">🛠️ Tech Stack</a></li>
+						<li><a class="section-link" href="#%F0%9F%93%82-project-structure" title="📂 Project Structure">📂 Project Structure</a>
+						</li>
+						<li><a class="section-link" href="#%F0%9F%9A%80-getting-started" title="🚀 Getting Started">🚀 Getting Started</a></li>
+						<li><a class="section-link" href="#topicstags" title="🏷️ Topics/Tags">🏷️ Topics/Tags</a></li>
+						<li><a class="section-link" href="#%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB-author--hire" title="👨‍💻 Author &amp; Hire">👨‍💻
+								Author &amp; Hire</a></li>
+						<li><a class="section-link" href="#%F0%9F%93%AC-connect-with-me" title="📬 Connect With Me:">📬 Connect With Me:</a>
+						</li>
+						<li><a class="section-link" href="#%F0%9F%93%9D-license" title="📝 License:">📝 License:</a></li>
+						<li><a class="section-link" href="#%E2%AD%90-show-your-support" title="⭐ Show Your Support">⭐ Show Your Support</a></li>
+						<li><a class="section-link" href="#image-7" title=""></a></li>
+					</ul>
+				</ul>
+			</div>
+		</aside>
+		<section id="content" class="content">
+			<article id="markdown-section" class="markdown-section">
+				<h1 data-line="0" class="code-line" dir="auto" id="%F0%9F%9A%80-instant-unit-converter-pwa">🚀 Instant <strong>Unit Converter</strong> PWA</h1>
+				<p data-line="2" class="code-line" dir="auto">A modern, offline-first, and installable <strong>Progressive Web App (PWA)</strong> for all your unit conversion needs. Built with pure <strong>Vanilla JavaScript (ES5)</strong> for maximum performance and compatibility. No frameworks, no jQuery.</p>
+				<p data-line="4" class="code-line" dir="auto"><a href="https://github.com/mamedul/unit-converter/blob/main/LICENSE" data-href="https://github.com/mamedul/unit-converter/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="GitHub license" data-src="https://img.shields.io/badge/license-MIT-blue.svg" id="image-0" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-0&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/unit-converter-vanilla/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/badge/license-MIT-blue.svg&quot;}"></a> &nbsp;&nbsp; <a href="https://github.com/mamedul/unit-converter/stargazers" data-href="https://github.com/mamedul/unit-converter/stargazers"><img src="https://img.shields.io/github/stars/mamedul/unit-converter?style=social" alt="GitHub stars" data-src="https://img.shields.io/github/stars/mamedul/unit-converter?style=social" id="image-1" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-1&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/unit-converter-vanilla/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/github/stars/mamedul/unit-converter?style=social&quot;}"></a> &nbsp;&nbsp; <a href="https://github.com/mamedul/unit-converter/network/members" data-href="https://github.com/mamedul/unit-converter/network/members"><img src="https://img.shields.io/github/forks/mamedul/unit-converter?style=social" alt="GitHub forks" data-src="https://img.shields.io/github/forks/mamedul/unit-converter?style=social" id="image-2" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-2&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/unit-converter-vanilla/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/github/forks/mamedul/unit-converter?style=social&quot;}"></a> &nbsp;&nbsp; <a href="https://github.com/mamedul/unit-converter/watchers" data-href="https://github.com/mamedul/unit-converter/watchers"><img src="https://img.shields.io/github/watchers/mamedul/unit-converter?style=social" alt="GitHub watchers" data-src="https://img.shields.io/github/watchers/mamedul/unit-converter?style=social" id="image-3" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-3&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/unit-converter-vanilla/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/github/watchers/mamedul/unit-converter?style=social&quot;}"></a> &nbsp;&nbsp; <a href="https://github.com/mamedul?tab=followers" data-href="https://github.com/mamedul?tab=followers"><img src="https://img.shields.io/github/followers/mamedul?style=social" alt="GitHub followers" data-src="https://img.shields.io/github/followers/mamedul?style=social" id="image-4" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-4&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/unit-converter-vanilla/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/github/followers/mamedul?style=social&quot;}"></a></p>
+				<p data-line="7" class="code-line" dir="auto"><img src="https://mamedul.github.io/unit-converter/screenshot.png" alt="Unit Converter Screenshot" data-src="https://mamedul.github.io/unit-converter/screenshot.png" id="image-5" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-5&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/unit-converter-vanilla/README.md&quot;,&quot;imageSource&quot;:&quot;https://mamedul.github.io/unit-converter/screenshot.png&quot;}"></p>
+				<p data-line="9" class="code-line code-active-line" dir="auto"><a href="https://mamedul.github.io/unit-converter" data-href="https://mamedul.github.io/unit-converter"><img src="https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge&amp;logo=githubpages" alt="Live Demo" data-src="https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge&amp;logo=githubpages" id="image-6" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-6&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/unit-converter-vanilla/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge&amp;logo=githubpages&quot;}"></a></p>
+				<h3 data-line="11" class="code-line" dir="auto" id="%E2%9C%A8-core-features">✨ Core Features</h3>
+				<ul data-line="13" class="code-line" dir="auto">
+				<li data-line="13" class="code-line" dir="auto"><strong>Wide Range of Categories</strong>: Convert Length, Mass, Volume, Temperature, Time, Speed, Area, Data Storage, Currency, and more.</li>
+				<li data-line="14" class="code-line" dir="auto"><strong>Real-Time Conversion</strong>: Results update instantly as you type.</li>
+				<li data-line="15" class="code-line" dir="auto"><strong>Offline First</strong>: Fully functional without an internet connection thanks to a robust Service Worker.</li>
+				<li data-line="16" class="code-line" dir="auto"><strong>Live Currency Rates</strong>: Fetches and caches the latest exchange rates every hour.</li>
+				<li data-line="17" class="code-line" dir="auto"><strong>Modern UI/UX</strong>:
+				<ul data-line="18" class="code-line" dir="auto">
+				<li data-line="18" class="code-line" dir="auto">Sleek, responsive design.</li>
+				<li data-line="19" class="code-line" dir="auto">Beautiful Light &amp; Dark themes with gradient backgrounds.</li>
+				<li data-line="20" class="code-line" dir="auto">Searchable dropdowns for units (powered by Choices.js).</li>
+				<li data-line="21" class="code-line" dir="auto">Smooth animations and a user-friendly interface.</li>
+				</ul>
+				</li>
+				<li data-line="22" class="code-line" dir="auto"><strong>Installable (PWA)</strong>: Add it to your home screen on any device (iOS, Android, Desktop) for an app-like experience.</li>
+				<li data-line="23" class="code-line" dir="auto"><strong>Zero Dependencies</strong>: Written in pure, efficient Vanilla JavaScript.</li>
+				</ul>
+				<h3 data-line="25" class="code-line" dir="auto" id="%F0%9F%9B%A0%EF%B8%8F-tech-stack">🛠️ Tech Stack</h3>
+				<ul data-line="27" class="code-line" dir="auto">
+				<li data-line="27" class="code-line" dir="auto"><strong>Frontend</strong>: HTML5, CSS3, Vanilla JavaScript (ES5)</li>
+				<li data-line="28" class="code-line" dir="auto"><strong>UI Enhancements</strong>:
+				<ul data-line="29" class="code-line" dir="auto">
+				<li data-line="29" class="code-line" dir="auto"><strong>Choices.js</strong>: For searchable, modern select boxes (replaces Select2/jQuery).</li>
+				<li data-line="30" class="code-line" dir="auto"><strong>SweetAlert2</strong>: For beautiful, responsive alerts.</li>
+				</ul>
+				</li>
+				<li data-line="31" class="code-line" dir="auto"><strong>PWA</strong>: Service Worker for offline caching, Web App Manifest.</li>
+				<li data-line="32" class="code-line" dir="auto"><strong>Font</strong>: Inter (a modern, highly readable font).</li>
+				<li data-line="33" class="code-line" dir="auto"><strong>API</strong>: <code>exchangerate-api.com</code> for live currency data.</li>
+				</ul>
+				<h3 data-line="35" class="code-line" dir="auto" id="%F0%9F%93%82-project-structure">📂 Project Structure</h3>
+				<pre><code data-line="36" class="code-line" dir="auto">/unit-converter/
+	├── index.html
+	├── manifest.json
+	├── scripts.js
+	├── styles.css
+	├── favicon.ico
+	├── favicon-16x16.png
+	├── favicon-32x32.png
+	├── README.md
+	└── icons/
+				</code></pre>
+				<h3 data-line="49" class="code-line" dir="auto" id="%F0%9F%9A%80-getting-started">🚀 Getting Started</h3>
+				<p data-line="51" class="code-line" dir="auto">You can't run this project by simply opening <code>index.html</code> due to Service Worker security policies. You should serve it from a web server.</p>
+				<ol data-line="53" class="code-line" dir="auto">
+				<li data-line="53" class="code-line" dir="auto">
+				<p data-line="53" class="code-line" dir="auto"><strong>Clone the repository:</strong></p>
+				<pre><code data-line="54" class="code-line language-bash" dir="auto">git <span class="hljs-built_in">clone</span> [https://github.com/mamedul/unit-converter.git](https://github.com/mamedul/unit-converter.git)
+<span class="hljs-built_in">cd</span> unit-converter
+				</code></pre>
+				<p data-line="59" class="code-line" dir="auto">Directly open <code>index.html</code> file in browser. Or -</p>
+				</li>
+				<li data-line="61" class="code-line" dir="auto">
+				<p data-line="61" class="code-line" dir="auto"><strong>Run a local server:</strong>
+				The easiest way is using the VS Code <strong>Live Server</strong> extension.
+				Alternatively, if you have Node.js:</p>
+				<pre><code data-line="64" class="code-line language-bash" dir="auto"><span class="hljs-comment"># Install http-server globally</span>
+npm install -g http-server
+
+<span class="hljs-comment"># Start the server</span>
+http-server
+				</code></pre>
+				</li>
+				<li data-line="72" class="code-line" dir="auto">
+				<p data-line="72" class="code-line" dir="auto">Open your browser and navigate to <code>http://localhost:8080</code>.</p>
+				</li>
+				</ol>
+				<hr data-line="74" class="code-line" dir="auto">
+				<h2 data-line="76" class="code-line" dir="auto" id="topicstags">🏷️ Topics/Tags</h2>
+				<p data-line="78" class="code-line" dir="auto"><a href="https://github.com/search?q=pwa&amp;type=repositories" data-href="https://github.com/search?q=pwa&amp;type=repositories">pwa</a> , <a href="https://github.com/search?q=unit-converter&amp;type=repositories" data-href="https://github.com/search?q=unit-converter&amp;type=repositories">unit-converter</a> , <a href="https://github.com/search?q=vanilla-js&amp;type=repositories" data-href="https://github.com/search?q=vanilla-js&amp;type=repositories">vanilla-js</a> , <a href="https://github.com/search?q=javascript&amp;type=repositories" data-href="https://github.com/search?q=javascript&amp;type=repositories">javascript</a> , <a href="https://github.com/search?q=converter-app&amp;type=repositories" data-href="https://github.com/search?q=converter-app&amp;type=repositories">converter-app</a> , <a href="https://github.com/search?q=offline-app&amp;type=repositories" data-href="https://github.com/search?q=offline-app&amp;type=repositories">offline-app</a> , <a href="https://github.com/search?q=css3&amp;type=repositories" data-href="https://github.com/search?q=css3&amp;type=repositories">css3</a> , <a href="https://github.com/search?q=html5&amp;type=repositories" data-href="https://github.com/search?q=html5&amp;type=repositories">html5</a> , <a href="https://github.com/search?q=choices-js&amp;type=repositories" data-href="https://github.com/search?q=choices-js&amp;type=repositories">choices-js</a> , <a href="https://github.com/search?q=sweetalert2&amp;type=repositories" data-href="https://github.com/search?q=sweetalert2&amp;type=repositories">sweetalert2</a> , <a href="https://github.com/search?q=progressive-web-app&amp;type=repositories" data-href="https://github.com/search?q=progressive-web-app&amp;type=repositories">progressive-web-app</a></p>
+				<hr data-line="80" class="code-line" dir="auto">
+				<h3 data-line="82" class="code-line" dir="auto" id="%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB-author--hire">👨‍💻 Author &amp; Hire</h3>
+				<p data-line="83" class="code-line" dir="auto">Hi! I'm <a href="https://mamedul.github.io/" data-href="https://mamedul.github.io/">Mamedul Islam</a>, a passionate Web Developer who builds modern web applications, E-commerce, PWAs, and fast, static, dynamic, responsive websites. Specializing in WooCommerce, Wordpress, PHP, MySQL, and modern web development. Creating exceptional digital experiences since 2017.</p>
+				<h4 data-line="85" class="code-line" dir="auto" id="%F0%9F%93%AC-connect-with-me">📬 Connect With Me:</h4>
+				<ul data-line="86" class="code-line" dir="auto">
+				<li data-line="86" class="code-line" dir="auto"><a href="https://wa.me/8801847406830" data-href="https://wa.me/8801847406830">📱 WhatsApp</a></li>
+				<li data-line="87" class="code-line" dir="auto"><a href="https://www.fiverr.com/mamedul" data-href="https://www.fiverr.com/mamedul">💼 Fiverr Profile</a></li>
+				<li data-line="88" class="code-line" dir="auto"><a href="https://www.linkedin.com/in/mamedul/" data-href="https://www.linkedin.com/in/mamedul/">👔 LinkedIn</a></li>
+				<li data-line="89" class="code-line" dir="auto"><a href="https://github.com/mamedul" data-href="https://github.com/mamedul">💻 GitHub</a></li>
+				<li data-line="90" class="code-line" dir="auto"><a href="https://www.x.com/mamedul" data-href="https://www.x.com/mamedul">🐦 X (Twitter)</a></li>
+				</ul>
+				<p data-line="92" class="code-line" dir="auto">I'm open for <a href="https://www.fiverr.com/mamedul" data-href="https://www.fiverr.com/mamedul">freelance work</a>, Woocommerce, E-commerce, Wordpress, PWA development, speed test apps, Firebase projects, websocket, PHP, MySQL and more. <a href="https://wa.me/8801847406830" data-href="https://wa.me/8801847406830">Hire me</a> to bring your ideas to life with clean, modern code!</p>
+				<h3 data-line="95" class="code-line" dir="auto" id="%F0%9F%93%9D-license">📝 License:</h3>
+				<p data-line="97" class="code-line" dir="auto">This project is licensed under the <a href="https://mit-license.org/" data-href="https://mit-license.org/">MIT License</a> — feel free to use, modify, and distribute it freely.
+				⭐ Don't forget to star this repo if you like it!
+				© 2025 <a href="https://mamedul.github.io/" data-href="https://mamedul.github.io/">Mamedul Islam</a></p>
+				<hr data-line="101" class="code-line" dir="auto">
+				<h3 data-line="103" class="code-line" dir="auto" id="%E2%AD%90-show-your-support">⭐ Show Your Support</h3>
+				<p data-line="105" class="code-line" dir="auto">If you find this extension useful, please consider giving it a star on GitHub! Your support helps motivate further development and improvements.</p>
+				<p data-line="107" class="code-line" dir="auto"><a href="https://github.com/mamedul/unit-converter/stargazers" data-href="https://github.com/mamedul/unit-converter/stargazers"><img src="https://img.shields.io/github/stars/mamedul/unit-converter?style=for-the-badge" alt="GitHub stars" data-src="https://img.shields.io/github/stars/mamedul/unit-converter?style=for-the-badge" id="image-7" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-7&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/unit-converter-vanilla/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/github/stars/mamedul/unit-converter?style=for-the-badge&quot;}"></a> &nbsp; If you found this project helpful, give it a ⭐ on GitHub!</p>
+				<div class="code-line" data-line="109"></div>
+			</article>
+		</section>
+	</main>
+
+	<script src="./script.js"></script>
+	<div class="progress" style="opacity: 0; width: 0%;"></div>
+</body>
+</html>

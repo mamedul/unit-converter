@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<!-- SEO Meta Tags -->
+	<title>Instant Unit Converter - Real-Time & Offline PWA</title>
+	<meta name="description" content="A powerful and easy-to-use PWA unit converter for length, mass, volume, temperature, currency, and more. Works offline, supports real-time conversions, and features a modern, themeable UI.">
+	<meta name="keywords" content="unit converter, converter app, pwa converter, offline converter, currency converter, length converter, metric to imperial, kg to lbs, celsius to fahrenheit, mamedul islam, vanilla js project">
+
+	<!-- Open Graph / Facebook -->
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://mamedul.github.io/">
+	<meta property="og:title" content="Instant Unit Converter - Real-Time & Offline PWA">
+	<meta property="og:description" content="Fast, reliable, and offline-capable unit conversions for all your needs.">
+	<meta property="og:image" content="https://mamedul.github.io/unit-converter/images/icons/icon-512x512.png">
+
+	<!-- Twitter -->
+	<meta property="twitter:card" content="summary_large_image">
+	<meta property="twitter:url" content="https://mamedul.github.io/">
+	<meta property="twitter:title" content="Instant Unit Converter - Real-Time & Offline PWA">
+	<meta property="twitter:description" content="Fast, reliable, and offline-capable unit conversions for all your needs.">
+	<meta property="twitter:image" content="https://mamedul.github.io/unit-converter/images/icons/icon-512x512.png">
+
+	<!-- PWA Meta Tags -->
+	<meta name="theme-color" content="#38bdf8" />
+	<meta name="author" content="MAMEDUL ISLAM">
+	<link rel="manifest" href="./manifest.json">
+	<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+	<link rel="shortcut icon" type="image/x-icon" href="./favicon.ico" />
+
+	<script>
+        !function(t,e){"use strict";t=t||"docReady",e=e||window;var n=[],a=!1,o=!1;function c(){if(!a){a=!0;for(var t=0;t<n.length;t++)n[t].fn.call(window,n[t].ctx);n=[]}}function d(){"complete"===document.readyState&&c()}e[t]=function(t,e){if("function"!=typeof t)throw TypeError("callback for docReady(fn) must be a function");if(a){setTimeout(function(){t(e)},1);return}n.push({fn:t,ctx:e}),"complete"!==document.readyState&&(document.attachEvent||"interactive"!==document.readyState)?o||(document.addEventListener?(document.addEventListener("DOMContentLoaded",c,!1),window.addEventListener("load",c,!1)):(document.attachEvent("onreadystatechange",d),window.attachEvent("onload",c)),o=!0):setTimeout(c,1)}}("docReady",window),function(t){let e=t.querySelector?t.querySelector("html"):t.body.parentNode||t.head.parentNode||t.children||t.all[0];e.classList.remove("no-js"),e.classList.add("js"),docReady(function(){setTimeout(function(){e.classList.add("js-loaded")},500)})}(document||window.document);
+    </script>
+	 <style>
+        body,html{position:relative;overscroll-behavior-y:contain;overscroll-behavior:contain;min-height:100%;touch-action:pan-x pan-y}#loading-icon{display:none;background:#6366f1;position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999}#loading-icon .ripple-loading,#loading-icon .ripple-loading div{box-sizing:border-box}#loading-icon .ripple-loading{position:relative;width:80px;height:80px;left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}#loading-icon .ripple-loading div{position:absolute;border:4px solid #e8202e;opacity:1;border-radius:50%;-webkit-animation:1s cubic-bezier(0,.2,.8,1) infinite rippler;animation:1s cubic-bezier(0,.2,.8,1) infinite rippler}#loading-icon .ripple-loading div:nth-child(2){-webkit-animation-delay:-.5s;animation-delay:-.5s;border-color:#ece717}@-webkit-keyframes rippler{0%,4.9%{top:36px;left:36px;width:8px;height:8px;opacity:0}5%{top:36px;left:36px;width:8px;height:8px;opacity:1}100%{top:0;left:0;width:80px;height:80px;opacity:0}}@keyframes rippler{0%,4.9%{top:36px;left:36px;width:8px;height:8px;opacity:0}5%{top:36px;left:36px;width:8px;height:8px;opacity:1}100%{top:0;left:0;width:80px;height:80px;opacity:0}}html.js #loading-icon{display:block}html.js.js-loaded #app{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;min-height:100vh}html.js #app,html.js.js-loaded #loading-icon,html.no-js #app{display:none}
+    </style>
+	
+	<!-- Google Fonts: Inter -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+	<!-- Choices.js CSS -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+
+	<!-- Custom CSS -->
+	<link rel="stylesheet" href="./styles.css" />
+	
+	<!-- Google analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-92XK2C4QE4"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-92XK2C4QE4');
+	</script>
+</head>
+<body>
+
+	<!--[if lt IE 7]>
+        <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="https://www.google.com/chrome/">upgrade your browser</a> to improve your experience.</p>
+    <![endif]-->
+
+    <div id="loading-icon">
+        <div class="ripple-loading">
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+
+	<div id="app" class="app">
+		<header id="header" class="header">
+			<div class="container">
+				<h1 class="main-title"><img src="./favicon-32x32.png" width="32" height="32" alt="Unit Converter"> Unit Converter</h1>
+				<button id="dark-mode-toggle" class="icon-button" aria-label="Toggle dark mode">
+					<svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+						stroke="currentColor" stroke-width="2">
+						<path stroke-linecap="round" stroke-linejoin="round"
+							d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M12 12a5 5 0 100-10 5 5 0 000 10z" />
+					</svg>
+					<svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+						stroke="currentColor" stroke-width="2" style="display: none;">
+						<path stroke-linecap="round" stroke-linejoin="round"
+							d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+					</svg>
+				</button>
+			</div>
+		</header>
+
+		<main id="main" class="main">
+			<div class="container">
+				<div class="form-group">
+					<label for="category-select" class="form-label">Category</label>
+					<select id="category-select" class="form-input"></select>
+				</div>
+
+				<div class="conversion-grid">
+					<div>
+						<label for="from-value" class="form-label">From</label>
+						<input type="number" id="from-value" value="1" class="form-input">
+						<div class="unit-select"><select id="from-unit" class="form-input"></select></div>
+					</div>
+
+					<div style="text-align: center;">
+						<button id="swap-btn" class="icon-button" aria-label="Swap units">
+							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+								stroke="currentColor" stroke-width="2">
+								<path stroke-linecap="round" stroke-linejoin="round"
+									d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+							</svg>
+						</button>
+					</div>
+
+					<div>
+						<label for="to-value" class="form-label">To</label>
+						<div class="input-group">
+							<input type="text" id="to-value" readonly class="form-input">
+							<button id="copy-btn" class="icon-button" aria-label="Copy result">
+								<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+									stroke="currentColor" stroke-width="2">
+									<path stroke-linecap="round" stroke-linejoin="round"
+										d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+								</svg>
+							</button>
+						</div>
+						<div class="unit-select"><select id="to-unit" class="form-input"></select></div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<footer id="footer" class="footer">
+			<div class="container">
+				<div class="copyright">
+					<span>&copy; </span> <a href="https://mamedul.github.io"
+						title="Full-Stack Developer &amp; WordPress Expert. Specializing in WooCommerce, PHP, MySQL, and modern web development. Creating exceptional digital experiences since 2017.">MAMEDUL
+						ISLAM</a> from <span>2025</span> 
+				</div>
+				<div class="social-links">
+					<a href="https://wa.me/8801847406830" class="social-link" target="_blank"
+						style="cursor: pointer;">
+						<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+							<path
+								d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z">
+							</path>
+						</svg>
+					</a>
+					<a href="https://www.fiverr.com/mamedul" class="social-link" target="_blank"
+						style="cursor: pointer;">
+						<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+							<path
+								d="M184 48l144 0c4.4 0 8 3.6 8 8l0 40L176 96l0-40c0-4.4 3.6-8 8-8zm-56 8l0 40L64 96C28.7 96 0 124.7 0 160l0 96 192 0 128 0 192 0 0-96c0-35.3-28.7-64-64-64l-64 0 0-40c0-30.9-25.1-56-56-56L184 0c-30.9 0-56 25.1-56 56zM512 288l-192 0 0 32c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-32L0 288 0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-128z">
+							</path>
+						</svg>
+					</a>
+					<a href="https://www.linkedin.com/in/mamedul/" class="social-link" target="_blank"
+						style="cursor: pointer;">
+						<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+							<path
+								d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z">
+							</path>
+						</svg>
+					</a>
+					<a href="https://www.github.com/mamedul/" class="social-link" target="_blank"
+						style="cursor: pointer;">
+						<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512">
+							<path
+								d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3 .3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5 .3-6.2 2.3zm44.2-1.7c-2.9 .7-4.9 2.6-4.6 4.9 .3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3 .7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3 .3 2.9 2.3 3.9 1.6 1 3.6 .7 4.3-.7 .7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3 .7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3 .7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z">
+							</path>
+						</svg>
+					</a>
+					<a href="https://www.x.com/mamedul/" class="social-link" target="_blank"
+						style="cursor: pointer;">
+						<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+							<path
+								d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z">
+							</path>
+						</svg>
+					</a>
+				</div>
+			</div>
+		</footer>
+	</div>
+
+	<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "SoftwareApplication",
+			"name": "Unit Converter",
+			"operatingSystem": "WEB",
+			"applicationCategory": "UtilitiesApplication",
+			"aggregateRating": {
+				"@type": "AggregateRating",
+				"ratingValue": "4.9",
+				"ratingCount": "125"
+			},
+			"offers": {
+				"@type": "Offer",
+				"price": "0",
+				"priceCurrency": "USD"
+			},
+			"author": {
+				"@type": "Person",
+				"name": "MAMEDUL ISLAM"
+			},
+			"description": "A free, offline-first Progressive Web App (PWA) for instant unit conversions across various categories like length, mass, temperature, and live currency rates."
+		}
+	</script>
+
+	<!-- Libraries -->
+	<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
+	<!-- Main App Logic (Vanilla JS) -->
+	<script src="./scripts.js"></script>
+</body>
+</html>
