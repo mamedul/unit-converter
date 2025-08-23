@@ -2,12 +2,17 @@
   "name": "Unit Converter",
   "short_name": "Converter",
   "description": "A powerful and easy-to-use unit converter PWA with a modern UI, custom themes, and offline support.",
-  "version": "2025.08.19",
+  "version": "2025.08.23",
   "author": "MAMEDUL ISLAM",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#38bdf8",
+  "orientation": "portrait-primary",
+  "categories": ["utilities", "productivity"],
+  "id": "io.github.mamedul.unit-converter",
+  "lang": "en",
+  "dir": "ltr",
   "icons": [
     {
       "src": "./icons/unit-converter_192x192.png",
@@ -19,5 +24,15 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+   "screenshots": [
+    {
+      "src": "./screenshot.png",
+      "sizes": "1366x640",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
 }
