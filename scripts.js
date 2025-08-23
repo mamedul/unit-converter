@@ -169,7 +169,7 @@ var units = { length: { name: 'Length', base: 'meter', data: { meter: { name: 'M
 // --- PWA Service Worker Registration ---
 if ('serviceWorker'in navigator) {
     	window.addEventListener('load', function(){
-			navigator.serviceWorker.register('/sw.js', { scope: './' })
+			navigator.serviceWorker.register('./sw.js', { scope: './' })
 				.then(async function(reg){
                     console.log('ServiceWorker registration successful.', reg);
                     const waitUntil = function (){
@@ -200,6 +200,15 @@ if ('serviceWorker'in navigator) {
                     (navigator.serviceWorker.controller || reg.active).postMessage({
                         type: 'CHECK_VERSION'
                     });
+                    if (navigator.storage && navigator.storage.persist) {
+                        navigator.storage.persist().then(function(granted){
+                            if (granted) {
+                                console.log("Storage will not be cleared except by user action");
+                            } else {
+                                console.log("Storage may be cleared by the browser under pressure");
+                            }
+                        });
+                    }
 				})
 				.catch(function(err){
 					console.log('ServiceWorker registration failed: ', err)
