@@ -106,3 +106,92 @@ This project is licensed under the [MIT License](https://mit-license.org/) — f
 If you find this extension useful, please consider giving it a star on GitHub! Your support helps motivate further development and improvements.
 
 [![GitHub stars](https://img.shields.io/github/stars/mamedul/unit-converter?style=for-the-badge)](https://github.com/mamedul/unit-converter/stargazers) &nbsp; If you found this project helpful, give it a ⭐ on GitHub!
+
+
+
+### Names
+
+_Here is the translation names of "Unit Converter" into over 75 of the world's most used languages._
+
+***
+
+1.  **Afrikaans:** Eenheid-omskakelaar
+2.  **Albanian:** Konvertues i Njësive
+3.  **Amharic:** የዩኒት መለወጫ
+4.  **Arabic:** محول الوحدات
+5.  **Armenian:** Միավորի փոխարկիչ
+6.  **Azerbaijani:** Vahid Çeviricisi
+7.  **Basque:** Unitate Bihurgailua
+8.  **Belarusian:** Канвэртар адзінак
+9.  **Bengali:** ইউনিট কনভার্টার (Unit Converter)
+10. **Bosnian:** Konverter jedinica
+11. **Bulgarian:** Преобразувател на единици
+12. **Catalan:** Conversor d'unitats
+13. **Chinese (Simplified):** 单位转换器
+14. **Chinese (Traditional):** 單位轉換器
+15. **Croatian:** Pretvarač jedinica
+16. **Czech:** Převodník jednotek
+17. **Danish:** Enhedsomregner
+18. **Dutch:** Eenheden-omzetter
+19. **English:** Unit Converter
+20. **Estonian:** Ühikute teisendaja
+21. **Filipino (Tagalog):** Unit Converter
+22. **Finnish:** Yksikkömuunnin
+23. **French:** Convertisseur d'unités
+24. **German:** Einheitenumrechner
+25. **Greek:** Μετατροπέας Μονάδων
+26. **Gujarati:** યુનિટ કન્વર્ટર
+27. **Haitian Creole:** Konvètisè Inite
+28. **Hausa:** Mai Canza Na'ura
+29. **Hebrew:** ממיר יחידות
+30. **Hindi:** इकाई परिवर्तक (Ikai Parivartak)
+31. **Hungarian:** Mértékegység-átváltó
+32. **Icelandic:** Einingabreytir
+33. **Igbo:** Ihe ntụgharị nkeji
+34. **Indonesian:** Konverter Satuan
+35. **Italian:** Convertitore di unità
+36. **Japanese:** 単位変換機 (Tan'i Henkanki)
+37. **Javanese:** Konverter Unit
+38. **Kannada:** ಯೂನಿಟ್ ಪರಿವರ್ತಕ
+39. **Kazakh:** Бірлік түрлендіргіші
+40. **Khmer:** កម្មវិធីបម្លែងឯកតា
+41. **Korean:** 단위 변환기 (Danwi Byeonhwangi)
+42. **Kurdish (Kurmanji):** Veguherînera Yekeyan
+43. **Lao:** ຕົວແປງໜ່ວຍ
+44. **Latvian:** Mērvienību pārveidotājs
+45. **Lithuanian:** Vienetų keitiklis
+46. **Macedonian:** Конвертор на единици
+47. **Malay:** Penukar Unit
+48. **Malayalam:** യൂണിറ്റ് കൺവെർട്ടർ
+49. **Maltese:** Konvertitur tal-Unità
+50. **Marathi:** युनिट कन्व्हर्टर
+51. **Mongolian:** Нэгж хувиргагч
+52. **Myanmar (Burmese):** ယူနစ်ပြောင်းစက်
+53. **Nepali:** एकाइ कन्भर्टर
+54. **Norwegian:** Enhetsomformer
+55. **Pashto:** د واحد بدلونکی
+56. **Persian (Farsi):** مبدل واحد
+57. **Polish:** Przelicznik jednostek
+58. **Portuguese:** Conversor de Unidades
+59. **Punjabi:** ਯੂਨਿਟ ਕਨਵਰਟਰ
+60. **Romanian:** Convertor de unități
+61. **Russian:** Конвертер единиц
+62. **Serbian:** Конвертор јединица (Cyrillic) / Konvertor jedinica (Latin)
+63. **Slovak:** Prevodník jednotiek
+64. **Slovenian:** Pretvornik enot
+65. **Somali:** Beddelaha Unugga
+66. **Spanish:** Conversor de unidades
+67. **Swahili:** Kigeuzi cha Vipimo
+68. **Swedish:** Enhetsomvandlare
+69. **Tamil:** அலகு மாற்றி (Alagu Maatri)
+70. **Telugu:** యూనిట్ కన్వర్టర్
+71. **Thai:** เครื่องแปลงหน่วย
+72. **Turkish:** Birim Dönüştürücü
+73. **Ukrainian:** Конвертер одиниць
+74. **Urdu:** یونٹ کنورٹر
+75. **Uzbek:** Birlik o'zgartirgich
+76. **Vietnamese:** Công cụ chuyển đổi đơn vị
+77. **Welsh:** Trawsnewidydd Unedau
+78. **Yiddish:** אַפּאַראַט קאַנווערטער
+79. **Yoruba:** Oluyipada Ẹyọ
+80. **Zulu:** Isiguquli Seyunithi

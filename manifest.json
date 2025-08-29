@@ -5,6 +5,7 @@
   "version": "2025.08.23",
   "author": "MAMEDUL ISLAM",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#38bdf8",
